@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AUTISENSE Dashboard</title>
+    <meta http-equiv="refresh" content="5">
+    <style>
+        body { font-family: Arial; background: #f4f6f8; padding: 20px; }
+        h1 { color: #2c3e50; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: center; }
+        th { background: #3498db; color: white; }
+        .card { background: white; padding: 15px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>🧠 AUTISENSE – Emotion Dashboard</h1>
+
+<div class="card">
+    <h2>Emotion Summary</h2>
+    {% if summary %}
+        <ul>
+            {% for emotion, count in summary %}
+                <li>{{ emotion }} : {{ count }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No summary data yet</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Emotion Logs</h2>
+    {% if logs %}
+        <table>
+            <tr>
+                <th>Emotion</th>
+                <th>Advice</th>
+                <th>Time</th>
+            </tr>
+            {% for emotion, advice, time in logs %}
+            <tr>
+                <td>{{ emotion }}</td>
+                <td>{{ advice }}</td>
+                <td>{{ time }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No logs yet</p>
+    {% endif %}
+</div>
+
+</body>
+</html>
